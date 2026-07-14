@@ -3,13 +3,13 @@ import { deleteTask } from '../../api/tasks';
 /* ── SVG Action Icons ── */
 const IconEdit = () => (
   <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M11 4l5 5M3 16l1-4L14 2a2 2 0 012.83 0l1.17 1.17A2 2 0 0118 5.17L8 15l-4 1z"/>
+    <path d="M11 4l5 5M3 16l1-4L14 2a2 2 0 012.83 0l1.17 1.17A2 2 0 0118 5.17L8 15l-4 1z" />
   </svg>
 );
 
 const IconDelete = () => (
   <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 6h14M8 6V4a1 1 0 011-1h2a1 1 0 011 1v2M17 6l-1 12a2 2 0 01-2 2H6a2 2 0 01-2-2L3 6M9 10v5M11 10v5"/>
+    <path d="M3 6h14M8 6V4a1 1 0 011-1h2a1 1 0 011 1v2M17 6l-1 12a2 2 0 01-2 2H6a2 2 0 01-2-2L3 6M9 10v5M11 10v5" />
   </svg>
 );
 
@@ -32,13 +32,29 @@ const fmtDate = (raw) => {
   } catch { return raw; }
 };
 
+const getDueStatus = (dueDate) => {
+  if (!dueDate) return null;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const due = new Date(dueDate);
+  due.setHours(23, 59, 59, 999);
+  if (due < today) {
+    return 'Overdue';
+  }
+  const oneDay = 24 * 60 * 60 * 1000;
+  if (due - today <= oneDay) {
+    return 'Due Soon';
+  }
+  return null;
+};
+
 /* ── Status badge class ── */
 const STATUS_CLASS = {
-  Open:      'status-badge-Open',
-  Claimed:   'status-badge-Claimed',
+  Open: 'status-badge-Open',
+  Claimed: 'status-badge-Claimed',
   Submitted: 'status-badge-Submitted',
-  Approved:  'status-badge-Approved',
-  Rejected:  'status-badge-Rejected',
+  Approved: 'status-badge-Approved',
+  Rejected: 'status-badge-Rejected',
 };
 
 const TasksTable = ({ tasks, onEdit, onRefresh }) => {
@@ -57,8 +73,8 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
       <div className="py-20 text-center" style={{ color: 'rgba(255,255,255,0.3)', fontSize: '14px' }}>
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2"
           style={{ margin: '0 auto 12px', opacity: 0.3 }} strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="3"/>
-          <path d="M9 12h6M9 8h6M9 16h4"/>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M9 12h6M9 8h6M9 16h4" />
         </svg>
         No tasks yet. Create your first task above.
       </div>
@@ -126,8 +142,29 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
               </td>
 
               {/* Due date */}
-              <td className="table-td" style={{ color: '#6B7280', whiteSpace: 'nowrap' }}>
-                {fmtDate(task.dueDate)}
+              <td className="table-td">
+                <div className="flex items-center gap-2 whitespace-nowrap">
+                  <span style={{ color: '#6B7280' }}>
+                    {fmtDate(task.dueDate)}
+                  </span>
+                  {getDueStatus(task.dueDate) === 'Due Soon' && (
+                    <span
+                      className="px-2 py-[2px] rounded-full text-[10px] font-semibold"
+                      style={{ background: 'rgba(245,158,11,0.15)', color: '#F59E0B' }}
+                    >
+                      Due Soon
+                    </span>
+                  )}
+
+                  {getDueStatus(task.dueDate) === 'Overdue' && (
+                    <span
+                      className="px-2 py-[2px] rounded-full text-[10px] font-semibold"
+                      style={{ background: 'rgba(239,68,68,0.15)', color: '#EF4444' }}
+                    >
+                      Overdue
+                    </span>
+                  )}
+                </div>
               </td>
 
               {/* Created */}

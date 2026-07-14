@@ -3,26 +3,26 @@ import SubmitTaskModal from './SubmitTaskModal';
 
 /* ── Status badge classes ── */
 const STATUS_CLASS = {
-  Open:      'status-badge-Open',
-  Claimed:   'status-badge-Claimed',
+  Open: 'status-badge-Open',
+  Claimed: 'status-badge-Claimed',
   Submitted: 'status-badge-Submitted',
-  Approved:  'status-badge-Approved',
-  Rejected:  'status-badge-Rejected',
+  Approved: 'status-badge-Approved',
+  Rejected: 'status-badge-Rejected',
 };
 
 /* ── Calendar icon ── */
 const IconCalendar = () => (
   <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="4" width="14" height="14" rx="2"/>
-    <path d="M7 2v4M13 2v4M3 9h14"/>
+    <rect x="3" y="4" width="14" height="14" rx="2" />
+    <path d="M7 2v4M13 2v4M3 9h14" />
   </svg>
 );
 
 /* ── Upload icon ── */
 const IconUpload = () => (
   <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M10 14V4M6 8l4-4 4 4"/>
-    <path d="M3 17h14"/>
+    <path d="M10 14V4M6 8l4-4 4 4" />
+    <path d="M3 17h14" />
   </svg>
 );
 
@@ -33,6 +33,22 @@ const fmtDate = (raw) => {
     if (isNaN(d)) return raw;
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   } catch { return raw; }
+};
+
+const getDueStatus = (dueDate) => {
+  if (!dueDate) return null;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const due = new Date(dueDate);
+  due.setHours(23, 59, 59, 999);
+  if (due < today) {
+    return 'Overdue';
+  }
+  const oneDay = 24 * 60 * 60 * 1000;
+  if (due - today <= oneDay) {
+    return 'Due Soon';
+  }
+  return null;
 };
 
 const MyTasksList = ({ tasks, onRefresh }) => {
@@ -50,8 +66,8 @@ const MyTasksList = ({ tasks, onRefresh }) => {
         }}>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2"
           style={{ margin: '0 auto 10px', opacity: 0.3 }} strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="3"/>
-          <path d="M9 12l2 2 4-4"/>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M9 12l2 2 4-4" />
         </svg>
         You haven&apos;t claimed any tasks yet. Go grab one above!
       </div>
@@ -73,10 +89,33 @@ const MyTasksList = ({ tasks, onRefresh }) => {
                 {task.title || 'Untitled Task'}
               </p>
               {fmtDate(task.dueDate) && (
-                <p className="flex items-center gap-1.5 text-[11.5px]" style={{ color: '#4B5563' }}>
-                  <IconCalendar />
-                  Due {fmtDate(task.dueDate)}
-                </p>
+                <div className="flex items-center gap-2 mt-1">
+                  <p
+                    className="flex items-center gap-1.5 text-[11.5px]"
+                    style={{ color: '#4B5563' }}
+                  >
+                    <IconCalendar />
+                    Due {fmtDate(task.dueDate)}
+                  </p>
+
+                  {getDueStatus(task.dueDate) === 'Due Soon' && (
+                    <span
+                      className="px-2 py-[2px] rounded-full text-[10px] font-semibold"
+                      style={{background: 'rgba(245,158,11,0.15)', color: '#F59E0B'}}
+                    >
+                      Due Soon
+                    </span>
+                  )}
+
+                  {getDueStatus(task.dueDate) === 'Overdue' && (
+                    <span
+                      className="px-2 py-[2px] rounded-full text-[10px] font-semibold"
+                      style={{background: 'rgba(239,68,68,0.15)', color: '#EF4444'}}
+                    >
+                      Overdue
+                    </span>
+                  )}
+                </div>
               )}
             </div>
 
