@@ -1,7 +1,7 @@
 ﻿import { reviewSubmission } from '../../api/submissions';
 
 const REVIEW_STATUS_CLASS = {
-  Pending:  'status-badge-Submitted',
+  Pending: 'status-badge-Submitted',
   Approved: 'status-badge-Approved',
   Rejected: 'status-badge-Rejected',
 };
@@ -18,7 +18,7 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
     }
   };
 
-  const task   = submission.taskId   || {};
+  const task = submission.taskId || {};
   const talent = submission.talentId || {};
 
   return (
@@ -46,7 +46,7 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
               {task.dueDate && (
                 <span className="text-[12px] text-text-faint">Due: {task.dueDate}</span>
               )}
-              
+
               {task.status && (
                 <span className={`inline-block px-2 py-[2px] rounded-full text-[11px] font-medium status-badge-${task.status}`}>
                   {task.status}
@@ -90,7 +90,7 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
               <a href={submission.fileUrl} target="_blank" rel="noreferrer"
                 className="flex items-center gap-2.5 text-[13px] text-primary font-medium hover:text-secondary transition-colors">
                 <span className="text-base">📎</span>
-                
+
                 <span className="underline underline-offset-2 truncate">{submission.fileUrl}</span>
                 <span className="text-text-faint text-[11px] shrink-0">↗ open</span>
               </a>
@@ -105,7 +105,11 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
               className="flex-1 py-2.5 bg-bg-input text-text-muted border border-border rounded-lg text-sm font-medium cursor-pointer hover:bg-bg-hover hover:text-text-primary transition-all font-sans">
               Cancel
             </button>
-            <button onClick={() => handleReview('Rejected')}
+            <button onClick={() => {
+              if (window.confirm('Are you sure you want to reject this submission?')) {
+                handleReview('Rejected');
+              }
+            }}
               className="flex-1 py-2.5 bg-danger/10 text-danger border border-danger/30 rounded-lg text-sm font-semibold cursor-pointer hover:bg-danger/20 transition-all font-sans">
               ✕ Reject
             </button>

@@ -182,7 +182,11 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
                     <IconEdit />
                   </button>
                   <button
-                    onClick={() => handleDelete(task._id)}
+                    onClick={() => {
+                      if (window.confirm('Are you sure you want to delete this task?')) {
+                        handleDelete(task._id);
+                      }
+                    }}
                     title="Delete task"
                     className="action-btn action-btn-delete">
                     <IconDelete />
