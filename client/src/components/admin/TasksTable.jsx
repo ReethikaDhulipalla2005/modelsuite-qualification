@@ -83,7 +83,7 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse" style={{ fontSize: '13.5px' }}>
+      <table className="w-full table-fixed border-collapse" style={{ fontSize: '13.5px' }}>
         <thead>
           <tr>
             <th className="table-th">Title</th>
@@ -101,13 +101,13 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
               style={{ animationDelay: `${i * 0.05}s` }}>
 
               {/* Title + description */}
-              <td className="table-td" style={{ maxWidth: '260px' }}>
-                <span className="block font-semibold truncate"
+              <td className="table-td overflow-hidden" style={{ width: '260px', maxWidth: '260px' }}>
+                <span className="block truncate overflow-hidden whitespace-nowrap font-semibold"
                   style={{ color: '#E5E2E1', fontFamily: 'Inter, sans-serif', marginBottom: '2px' }}>
                   {task.title || '—'}
                 </span>
                 {task.description && (
-                  <span className="block truncate" style={{ color: '#4B5563', fontSize: '12px', maxWidth: '240px' }}>
+                  <span className="block truncate overflow-hidden whitespace-nowrap" style={{ color: '#4B5563', fontSize: '12px', maxWidth: '240px' }}>
                     {task.description}
                   </span>
                 )}
@@ -134,7 +134,7 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
                       }}>
                       {task.assignedTo.name?.[0]?.toUpperCase()}
                     </div>
-                    <span style={{ color: '#E5E2E1' }}>{task.assignedTo.name}</span>
+                    <span className="truncate max-w-[120px]" style={{ color: '#E5E2E1' }}>{task.assignedTo.name}</span>
                   </div>
                 ) : (
                   <span style={{ color: '#4B5563', fontSize: '13px' }}>Unassigned</span>

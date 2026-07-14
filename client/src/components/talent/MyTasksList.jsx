@@ -84,7 +84,7 @@ const MyTasksList = ({ tasks, onRefresh }) => {
 
             {/* Task info */}
             <div className="flex-1 min-w-0">
-              <p className="font-semibold truncate mb-0.5"
+              <p className="font-semibold truncate min-w-0 mb-0.5"
                 style={{ fontSize: '13.5px', color: '#E5E2E1', fontFamily: 'Inter, sans-serif' }}>
                 {task.title || 'Untitled Task'}
               </p>

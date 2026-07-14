@@ -74,7 +74,7 @@ const SubmissionsPage = () => {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-sm">
+              <table className="w-full table-fixed border-collapse text-sm">
                 <thead>
                   <tr className="bg-bg-surface">
                     <th className={thCls}>Task</th>
@@ -92,8 +92,8 @@ const SubmissionsPage = () => {
                     <tr key={sub._id} className="border-b border-border last:border-0 hover:bg-bg-hover transition-colors">
 
                       {/* Task */}
-                      <td className={`${tdCls} max-w-[180px]`}>
-                        <span className="block font-medium text-text-primary truncate">
+                      <td className={`${tdCls} overflow-hidden`} style={{ width:'180px' }}>
+                        <span className="block truncate overflow-hidden whitespace-nowrap font-medium text-text-primary">
                           {sub.taskId?.title || '—'}
                         </span>
                       </td>
@@ -104,14 +104,14 @@ const SubmissionsPage = () => {
                           <div className="w-[26px] h-[26px] rounded-full avatar-talent flex items-center justify-center text-[11px] font-bold text-white shrink-0">
                             {sub.talentId?.name?.[0] ?? '?'}
                           </div>
-                          <span className="text-text-primary">{sub.talentId?.name || '—'}</span>
+                          <span className="text-text-primary truncate max-w-[120px]">{sub.talentId?.name || '—'}</span>
                         </div>
                       </td>
 
                       {/* Notes — truncated, no tooltip */}
                       
-                      <td className={`${tdCls} max-w-[200px]`}>
-                        <span className="block text-text-muted truncate text-[13px]">
+                      <td className={`${tdCls} overflow-hidden`} style={{ width:'200px' }}>
+                        <span className="block truncate overflow-hidden whitespace-nowrap text-text-muted text-[13px]">
                           {sub.notes || <span className="italic text-text-faint">No notes</span>}
                         </span>
                       </td>
