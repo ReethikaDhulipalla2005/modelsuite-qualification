@@ -129,7 +129,7 @@ const SubmissionsPage = () => {
                       </td>
 
                       {/* Submitted at — raw ISO */}
-                      <td className={`${tdCls} text-text-muted text-[13px] whitespace-nowrap`}>
+                      <td className={`${tdCls} text-text-muted text-[13px] truncate whitespace-nowrap`}>
                         {sub.createdAt}
                       </td>
 
