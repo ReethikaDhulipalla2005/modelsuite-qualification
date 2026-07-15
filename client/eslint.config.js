@@ -2,7 +2,7 @@ import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
-import react from 'eslint-plugin-react' // 1. Import the react plugin
+import react from 'eslint-plugin-react' 
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
